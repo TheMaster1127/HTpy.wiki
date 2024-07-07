@@ -473,60 +473,21 @@ The `MsgBox` function in HeavenToPython (HTpy) displays a small window containin
 
 ```ahk
 MsgBox, Text
-MsgBox, Options, Title, Text, Timeout
 ```
 
 #### Parameters:
 
 - `Text`: The text displayed inside the message box to instruct the user or present information.
 
-- `Options`: Indicates the type of message box and the possible button combinations. If blank or omitted, it defaults to 0. See the tables below for allowed values.
-
-- `Title`: The title of the message box window.
-
-- `Timeout` (optional): Timeout in seconds. If specified, the message box will be automatically closed after the specified duration.
-
-#### Options for the Options parameter:
-
-The `Options` parameter can be a combination (sum) of values from the following groups:
-
-- **Button Types:**
-
-  - 0: OK (default)
-  - 1: OK/Cancel
-  - 2: (removed)
-  - 3: OK/No/Cancel
-  - 4: OK/No
-  - 5: OK/Cancel
-
-- **Icon Types:**
-
-  - 16: Stop (Error icon)
-  - 32: Question (Question mark icon)
-  - 48: Warning (Warning point icon)
-  - 64: Information (Information icon)
-
-- **Default Button:**
-  - 0: First button is default (default)
-  - 256: Second button is default
-  - 512: Third button is default
-
 #### Note:
 
 - The `MsgBox` function allows developers to create informative and interactive message boxes, providing users with necessary instructions or information.
-- The timeout parameter, if specified, automatically closes the message box after the specified duration, improving user experience and script flow.
 
 #### Examples:
 
 ```ahk
 ; Display a simple message box with text "Hello, World!"
 MsgBox, Hello, World!
-
-; Display a message box with custom options, title, and text
-MsgBox, 4, Important Message, This is an important message!
-
-; Display a message box with timeout (5 seconds) and custom text
-MsgBox, , Warning, This message will self-destruct in 5 seconds., 5
 
 ; display varables
 var1 := "hello man"
@@ -536,33 +497,26 @@ MsgBox, % var1
 var1 := "hello man"
 MsgBox, % var1 . " how are you"
 
-;another example
-; Title: Question Text: Do you wnat to leave? Buttons: OK/No Icon: Question Default Button: 2nd Timeout: 5 sec
-; to get 292 we have OK/No = 4 + Icon Question = 32 + Default Button: 2nd = 256 so 4+32+256 = 292
-MsgBox, 292, Question, Do you wnat to leave?, 5
-IfMsgBox, OK
-{
-MsgBox, You clicked OK
-}
-else
-{
-MsgBox, You clicked No
-} ; end of ifmsgbox
+; you can also do
+var1 := "hello"
+MsgBox, %var1% 
 
-;another example
-var4 := 7
-var5 := 10
-if (var5 > var4)
-{
-; Title: Error Text: % "var5 is " . var5 . " which is more than var4. var4 is " . var4 Buttons: OK Icon: Error Default Button: 1st Timeout: 10 sec
-; to get 16 we have OK = 0 + Icon Error = 16 + Default Button: 1st = 0 so 0+16+0 = 16
-MsgBox, 16, Error, % "var5 is " . var5 . " which is more than var4. var4 is " . var4, 10
-}
+; and
+
+var1 := "hello"
+var2 := "whats up"
+MsgBox, %var1% %var2% 
+
+; or even
+
+var1 := "man"
+MsgBox, hello %var1% whats up!  
+
 ```
 
 By combining values from these groups, developers can customize the appearance and behavior of message boxes to suit their specific requirements.
 
-The `MsgBox` function in HeavenToPython (HTpy) provides developers with a versatile tool for creating informative and interactive message boxes, enhancing user experience and facilitating communication between the script and the user. Whether it's for displaying important messages, requesting user input, or providing notifications, the `MsgBox` function offers flexibility and convenience in implementing various messaging scenarios within HTpy scripts.
+The `MsgBox` function in HeavenToPython (HTpy) provides developers with a versatile tool for creating informative and interactive message boxes, enhancing user experience and facilitating communication between the script and the user. The `MsgBox` function offers flexibility and convenience in implementing various messaging scenarios within HTpy scripts.
 
 ---
 
@@ -572,7 +526,7 @@ The `MsgBox` function in HeavenToPython (HTpy) provides developers with a versat
 
 ---
 
-The `FileRead` feature in HeavenToPython (HTpy) allows you to read the contents of a file into a variable within your script ONLY UPON TRANSPILATION. It's important to note that when using `FileRead`, you must provide the filename as a literal string without using variables directly in the filename argument.
+The `FileRead` feature in HeavenToPython (HTpy) allows you to read the contents of a file into a variable within your script.
 
 #### Syntax:
 
@@ -583,21 +537,28 @@ FileRead, OutputVar, FileName
 #### Parameters:
 
 - `OutputVar`: The variable to store the contents of the file.
-- `FileName`: The name of the file to read. This must be specified as a literal string without using variables directly in the filename argument.
+- `FileName`: The name of the file to read. This can be specified as a literal string or using variables directly in the filename argument.
 
 #### Example:
 
 ```ahk
-; Read text content from the specified file
+; Read text content from the specified file if it's in the same folder as the script
 FileRead, FileContent, FileName.txt
 
 ; Display the content of the file
-MsgBox, %FileContent%
+MsgBox, % FileContent
+
+; To use a file path, we need to put it in a string like this
+FileName := r"C:\path\to\the\file.extension"
+FileRead, FileContent, % FileName
+
+; Display the content of the file
+MsgBox, % FileContent
+
 ```
 
 #### Note:
 
-- Ensure that the filename is provided as a literal string without using variables directly in the filename argument.
 - The contents of the file are read into the specified variable (`OutputVar`), allowing you to manipulate or display the file contents as needed within your script.
 
 By following these guidelines, you can effectively use the `FileRead` feature in HeavenToPython (HTpy) to read text content from external files and incorporate it into your script.
@@ -610,7 +571,7 @@ By following these guidelines, you can effectively use the `FileRead` feature in
 
 ---
 
-The `FileAppend` feature in HeavenToPython (HTpy) enables you to append text content to a file. Since HTpy runs within a browser environment and cannot directly save files to the device, using `FileAppend` will trigger a file download in the browser instead of directly modifying files on the device.
+The `FileAppend` feature in HeavenToPython (HTpy) enables you to append text content to a file.
 
 #### Syntax:
 
@@ -621,7 +582,7 @@ FileAppend, %TextToAppend%, FileName
 #### Parameters:
 
 - `TextToAppend`: The text content to append to the file.
-- `FileName`: The name of the file to which the text will be appended. This must be specified as a literal string without using variables directly in the filename argument.
+- `FileName`: The name of the file to which the text will be appended. This can be specified as a literal string or using variables directly in the filename argument.
 
 #### Example:
 
@@ -633,11 +594,7 @@ FileAppend, %text%, FileName.txt
 
 #### Note:
 
-- Since HTpy runs within a browser environment and cannot directly save files to the device, using `FileAppend` will trigger a file download in the browser instead of directly modifying files on the device.
-- Ensure that the filename is provided as a literal string without using variables directly in the filename argument.
 - The specified `TextToAppend` will be appended to the end of the file specified by `FileName`.
-
-With the `FileAppend` feature in HeavenToPython (HTpy), you can easily trigger file downloads in the browser by appending text content to files, facilitating tasks such as logging, data collection, and file management within your scripts.
 
 ---
 
