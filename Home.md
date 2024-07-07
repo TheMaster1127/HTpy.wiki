@@ -2113,7 +2113,7 @@ result := str(value)
 ```ahk
 number := 42
 strNumber := str(number)
-MsgBox, "The string representation of %number% is " . strNumber
+MsgBox, % "The string representation of %number% is " . strNumber
 ```
 
 #### Explanation:
