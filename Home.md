@@ -83,7 +83,6 @@ MsgBox, % regular_string
 
 MsgBox, Raw String:
 MsgBox, % raw_string
-
 ```
 
 HTpy supports various data types, including numeric, string, and boolean types.
@@ -134,10 +133,10 @@ Comments in HTpy are denoted by a semicolon `;` for single-line comments and are
 ```ahk
 ; This is a single-line comment
 
-/*
+"""
 This is
 a multi-line comment
-*/
+"""
 ```
 
 ### Usage Overview
@@ -149,20 +148,25 @@ HTpy is designed for simplicity and ease of use, following the Allman coding sty
 Here's an example demonstrating the usage of variables, control structures, and functions in HTpy:
 
 ```ahk
+nameOfFunc(num1, num2)
+{
+return num1 + num2
+}
+
 myNumber := 42
 myString := "Hello, World!"
 
 if (myNumber > 0)
 {
-    MsgBox, % "Number is positive: " . myNumber
+    MsgBox, % "Number is positive: " . str(myNumber)
 }
 else
 {
-    MsgBox, % "Number is non-positive: " . myNumber
+    MsgBox, % "Number is non-positive: " . str(myNumber)
 }
 
 nameOfFunc := nameOfFunc(3, 4)
-MsgBox, % "Result of nameOfFunc: " . nameOfFunc
+MsgBox, % "Result of nameOfFunc: " . str(nameOfFunc)
 ```
 
 WARNING: NEVER NAME A VARIABLE THE SAME NAME AS A FUNCTION NAME
@@ -260,7 +264,7 @@ sum(a, b)
 }
 
 ; Call the sum function with arguments
-result := sum(5, 10)
+result := str(sum(5, 10))
 
 ; Display the result
 MsgBox, The sum is: %result%
