@@ -499,18 +499,18 @@ MsgBox, % var1 . " how are you"
 
 ; you can also do
 var1 := "hello"
-MsgBox, %var1% 
+MsgBox, %var1%
 
 ; and
 
 var1 := "hello"
 var2 := "whats up"
-MsgBox, %var1% %var2% 
+MsgBox, %var1% %var2%
 
 ; or even
 
 var1 := "man"
-MsgBox, hello %var1% whats up!  
+MsgBox, hello %var1% whats up!
 
 ```
 
@@ -1475,11 +1475,12 @@ For efficient use of the `Endpoint` command in HTpy, it's recommended to utilize
 To run Flask-based functionalities with HTpy:
 
 - Ensure Flask is installed in your Python environment using the command:
+
   ```bash
   pip install Flask
   ```
 
-- If not specified using the `Port, <port_number>` command at the top of your HTpy script, the default port for serving the `index.html` file and defining endpoints is 8000. 
+- If not specified using the `Port, <port_number>` command at the top of your HTpy script, the default port for serving the `index.html` file and defining endpoints is 8000.
 
 - You can customize the port by using the `Port, <port_number>` command before defining any endpoints or serving the `index.html`.
 
@@ -1646,7 +1647,7 @@ result := Abs(number)
 
 ```ahk
 absValue := Abs(-5)
-MsgBox, The absolute value of -5 is %absValue%
+MsgBox, % "The absolute value of -5 is " . str(absValue)
 ```
 
 ---
@@ -1675,7 +1676,7 @@ result := ACos(number)
 
 ```ahk
 arcCos := ACos(0.5)
-MsgBox, The arccosine of 0.5 is %arcCos%
+MsgBox, % "The arccosine of 0.5 is " . str(arcCos)
 ```
 
 ---
@@ -1704,7 +1705,7 @@ result := ASin(number)
 
 ```ahk
 arcSin := ASin(0.5)
-MsgBox, The arcsine of 0.5 is %arcSin%
+MsgBox, % "The arcsine of 0.5 is " . str(arcSin)
 ```
 
 ---
@@ -1733,7 +1734,7 @@ result := ATan(number)
 
 ```ahk
 arcTan := ATan(0.5)
-MsgBox, The arctangent of 0.5 is %arcTan%
+MsgBox, % "The arctangent of 0.5 is " . str(arcTan)
 ```
 
 ---
@@ -1762,7 +1763,7 @@ result := Ceil(number)
 
 ```ahk
 ceiled := Ceil(4.3)
-MsgBox, The smallest integer greater than or equal to 4.3 is %ceiled%
+MsgBox, % "The smallest integer greater than or equal to 4.3 is " . str(ceiled)
 ```
 
 ---
@@ -1791,7 +1792,7 @@ result := Cos(angle)
 
 ```ahk
 cosValue := Cos(0)
-MsgBox, The cosine of 0 radians is %cosValue%
+MsgBox, % "The cosine of 0 radians is " . str(cosValue)
 ```
 
 ---
@@ -1820,7 +1821,7 @@ result := Exp(number)
 
 ```ahk
 expValue := Exp(2)
-MsgBox, E raised to the power of 2 is %expValue%
+MsgBox, % "E raised to the power of 2 is " . str(expValue)
 ```
 
 ---
@@ -1849,7 +1850,7 @@ result := Floor(number)
 
 ```ahk
 floored := Floor(4.9)
-MsgBox, The largest integer less than or equal to 4.9 is %floored%
+MsgBox, % "The largest integer less than or equal to 4.9 is " . str(floored)
 ```
 
 ---
@@ -1878,7 +1879,7 @@ result := Ln(number)
 
 ```ahk
 lnValue := Ln(2.71828)
-MsgBox, The natural logarithm of 2.71828 is %lnValue%
+MsgBox, % "The natural logarithm of 2.71828 is " . str(lnValue)
 ```
 
 ---
@@ -1907,7 +1908,7 @@ result := Log(number)
 
 ```ahk
 logValue := Log(100)
-MsgBox, The natural logarithm of 100 is %logValue%
+MsgBox, % "The natural logarithm of 100 is " . str(logValue)
 ```
 
 ---
@@ -1936,7 +1937,7 @@ result := Round(number)
 
 ```ahk
 rounded := Round(4.6)
-MsgBox, The nearest integer to 4.6 is %rounded%
+MsgBox, % "The nearest integer to 4.6 is " . str(rounded)
 ```
 
 ---
@@ -1965,7 +1966,7 @@ result := Sin(angle)
 
 ```ahk
 sinValue := Sin(0)
-MsgBox, The sine of 0 radians is %sinValue%
+MsgBox, % "The sine of 0 radians is " . str(sinValue)
 ```
 
 ---
@@ -1994,7 +1995,7 @@ result := Sqrt(number)
 
 ```ahk
 sqrtValue := Sqrt(9)
-MsgBox, The square root of 9 is %sqrtValue%
+MsgBox, % "The square root of 9 is " . str(sqrtValue)
 ```
 
 ---
@@ -2023,7 +2024,7 @@ result := Tan(angle)
 
 ```ahk
 tanValue := Tan(0)
-MsgBox, The tangent of 0 radians is %tanValue%
+MsgBox, % "The tangent of 0 radians is " . str(tanValue)
 ```
 
 ---
@@ -2047,8 +2048,7 @@ A collection of Build-in Function available in HTpy.
 11. [StrReplace](#strreplace)
 12. [Mod](#mod)
 13. [Asc](#asc)
-14. [ParseInt](#parseint)
-15. [StrLower](#strlower)
+14. [StrLower](#strlower)
 
 ---
 
@@ -2315,12 +2315,12 @@ result := RegExMatch(subject, regexPattern, outputArray)
 
 ```ahk
 ; Example
-input := "Hello World"
+var1 := "Hello World"
 regex := "World"
-matchPosition := RegExMatch(input, regex)
+matchPosition := RegExMatch(var1, regex)
 if (matchPosition > 0)
 {
-    MsgBox, Found '%regex%' at position %matchPosition%
+    MsgBox, % "Found " . "'" . regex . "'" . " at position " . str(matchPosition)
 }
 else
 {
@@ -2329,11 +2329,11 @@ else
 ```
 
 - **Explanation:**
-  - **`input := "Hello World"`**: Defines a string `input` containing "Hello World".
+  - **`var1 := "Hello World"`**: Defines a string `var1` containing "Hello World".
   - **`regex := "World"`**: Specifies a regular expression pattern to search for the substring "World".
-  - **`matchPosition := RegExMatch(input, regex)`**: Calls the `RegExMatch` function to find the position of the substring defined by `regex` within `input`.
+  - **`matchPosition := RegExMatch(var1, regex)`**: Calls the `RegExMatch` function to find the position of the substring defined by `regex` within `var1`.
   - **`if (matchPosition > 0)`**: Checks if a match was found (`matchPosition` greater than 0).
-  - **`MsgBox, Found '%regex%' at position %matchPosition%`**: Displays a message box indicating the position where the match was found if `regex` matches `input`.
+  - **`MsgBox, Found '%regex%' at position %matchPosition%`**: Displays a message box indicating the position where the match was found if `regex` matches `var1`.
   - **`else`**: Executes if no match is found, displaying "No match found."
 
 These examples demonstrate the usage of the `RegExMatch` function in HTpy, using the provided implementation to perform regex matches and handle output as specified. Each example illustrates different scenarios where `RegExMatch` is used to find matches within strings using regular expressions in HTpy.
@@ -2377,19 +2377,10 @@ modified := RegExReplace(original, "\\b\\w{4}\\b", "****")
 MsgBox, Original: %original% Modified: %modified%
 ```
 
-#### Example 3:
-
-```ahk
-original := "123-456-7890"
-formatted := RegExReplace(original, "(\\d{3})-(\\d{3})-(\\d{4})", "($1) $2-$3")
-MsgBox, Original: %original% Formatted: %formatted%
-```
-
 In these examples:
 
 - Example 1 replaces "World" with "Universe" in the string "Hello World".
 - Example 2 replaces all 4-letter words with "\*\*\*\*" in a given string.
-- Example 3 formats a phone number from "123-456-7890" to "(123) 456-7890" using capturing groups and replacement patterns.
 
 Each example demonstrates different uses of the `RegExReplace` function to manipulate strings based on regular expression patterns.
 
@@ -2419,7 +2410,7 @@ result := StrLen(string)
 
 ```ahk
 length := StrLen("Hello World")
-MsgBox, The length of the string is %length%
+MsgBox, % "The length of the string is " . str(length)
 ```
 
 ---
@@ -2551,7 +2542,7 @@ numbers := "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 33, 34, 20, 61, 100"
 Loop, Parse, numbers, ", "
 {
     ; Convert the current loop field (A_LoopField) to an integer and check if it's even
-    if (!Mod(ParseInt(A_LoopField), 2))
+    if (!Mod(int(A_LoopField), 2))
     {
         ; If the number is even, display a message box with the even number
         MsgBox, % "The number " . A_LoopField . " is even"
@@ -2590,54 +2581,7 @@ result := Asc(character)
 
 ```ahk
 asciiCode := Asc("A")
-MsgBox, The ASCII code of 'A' is %asciiCode%
-```
-
----
-
-### ParseInt <a id="parseint"></a>
-
-[Go back](#build-in-functions)
-
-**ParseInt**: Returns the parsed integer value of a string.
-
-#### Syntax:
-
-```ahk
-result := ParseInt(num)
-```
-
-#### Parameters:
-
-- _num_: The string to parse for an integer value.
-
-#### Return Value:
-
-- Returns the parsed integer value of the input string. If the input is `null`, it returns `null`.
-
-#### Example:
-
-```ahk
-; num with spaces and it's a string, but there are no letters so it's an int
-num := " 123 "
-MsgBox, Before: |%num%|
-
-intValue := ParseInt(num)
-MsgBox, After: The parsed integer value is |%intValue%|
-```
-
-Another example:
-
-```ahk
-numbers := "45, 75, 60, 6, 10"
-
-out := 0
-Loop, Parse, numbers, `,
-{
-num2 := ParseInt(A_LoopField)
-out := out + num2
-}
-MsgBox, % out
+MsgBox, % "The ASCII code of 'A' is " . str(asciiCode)
 ```
 
 ---
@@ -2665,9 +2609,9 @@ result := StrLower(string)
 #### Example:
 
 ```ahk
-input := "Hello World"
-lowercase := StrLower(input)
-MsgBox, The lowercase version of %input% is %lowercase%
+var1 := "Hello World"
+lowercase := StrLower(var1)
+MsgBox, The lowercase version of %var1% is %lowercase%
 ```
 
 This modified section explains the usage and purpose of `StrLower()` in HTpy, demonstrating how to use it with an example. You can use this format to provide clear documentation for the `StrLower()` function.
@@ -2712,7 +2656,7 @@ Build-in Variables provided by HTpy for various purposes.
 ```ahk
 Loop, 5
 {
-    MsgBox, Loop iteration: %A_Index%
+    MsgBox, % "Loop iteration: " . str(A_Index)
 }
 ```
 
