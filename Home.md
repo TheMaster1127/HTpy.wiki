@@ -621,6 +621,12 @@ SetTimer, LabelName, Option
 #### Example 1: Starting a Timer
 
 ```ahk
+; Define a label to be executed by the timer
+TimerLabel:
+    ; Perform actions or execute code here
+    MsgBox, Timer elapsed! This is a recurring message.
+Return
+
 ; Start the timer with an interval of 2000 milliseconds (2 seconds)
 SetTimer, TimerLabel, 2000
 
@@ -631,18 +637,17 @@ Sleep, 10000
 
 ; Stop the timer
 SetTimer, TimerLabel, Off
-
-return
-; Define a label to be executed by the timer
-TimerLabel:
-    ; Perform actions or execute code here
-    MsgBox, Timer elapsed! This is a recurring message.
-Return
 ```
 
 #### Example 2: Stopping a Timer
 
 ```ahk
+; Define a label to be executed by the timer
+TimerLabel:
+    ; Perform actions or execute code here
+    MsgBox, Timer elapsed! This is a recurring message.
+Return
+
 ; Start the timer with an interval of 2000 milliseconds (2 seconds)
 SetTimer, TimerLabel, 2000
 
@@ -653,6 +658,7 @@ Sleep, 5000
 
 ; Stop the timer
 SetTimer, TimerLabel, Off
+MsgBox, Timer is Off!
 
 ; Later, based on other conditions or user interaction, turn the timer back on
 
@@ -661,13 +667,14 @@ Sleep, 5000
 
 ; Restart the timer
 SetTimer, TimerLabel, On
+MsgBox, Timer is back On!
 
-return
-; Define a label to be executed by the timer
-TimerLabel:
-    ; Perform actions or execute code here
-    MsgBox, Timer elapsed! This is a recurring message.
-Return
+; Wait for 5 seconds
+Sleep, 5000
+
+; terminate the script
+MsgBox, Exiting...
+ExitApp
 ```
 
 #### Note:
@@ -715,16 +722,13 @@ Labels are typically used in conjunction with `Gosub` commands to direct the scr
 #### Example:
 
 ```ahk
-; We will go to the label
-gosub, Label1
-
-; Use lowercase return to stop code execution after the label
-return
-
 Label1:
     MsgBox, We are in Label1
-    ; Use uppercase Return to end the label
-    Return
+; Use uppercase Return to end the label
+Return
+
+; We will go to the label
+gosub, Label1
 ```
 
 In this example, the script invokes the `Gosub` command to execute the code within the `Label1` section. Once the execution of the labeled code is complete, the script continues execution after the `Gosub` command.
@@ -1119,10 +1123,11 @@ Variables in HTpy have the same scope rules as Python, as HTpy transpiles to Pyt
 ; Declare and assign variables
 myNumber := 42
 myString := "Hello, World!"
+myFloat := 3.14
 isFlagSet := true
 
 ; Display variable values
-MsgBox, % "Number: " . myNumber . "`nString: " . myString . "`nFlag: " . isFlagSet
+MsgBox, % "Number: " . str(myNumber) . "`nString: " . myString . "`nFloat: " . str(myFloat) . "`nFlag: " . str(isFlagSet)
 ```
 
 ### Using Variables in Features
@@ -1173,7 +1178,7 @@ var8 := var7 . " was the number of tries and we have " . %var1% . "made it and s
 In single usage, variables are enclosed within `%` symbols and directly inserted into the script. For example:
 
 ```ahk
-Gui, Add, Text, x%x% y%y% w150 h%h%, %Text%
+Random, ran, %num1%, %num2%
 ```
 
 #### 3. Once with Concatenation:
@@ -1307,7 +1312,7 @@ result := var1 + var2
 ; Store the result in the result variable
 
 ; Display the result
-MsgBox, The sum is: %result%
+MsgBox, % "The sum is: " . str(result)
 ; Show the sum in a message box
 ```
 
@@ -1448,7 +1453,7 @@ Endpoint, result, MathOperation_Add
 Endpoint, modified_string, StringManipulation_Uppercase
 {
     ; Append text to the modified_string using the provided outVar
-    modified_string := modified_string . " additional text"
+    modified_string := str(modified_string) . " additional text"
     return "Modified string: " . str(modified_string)
 }
 ```
@@ -1496,7 +1501,7 @@ Endpoint, result, MathOperation_Add
 Endpoint, modified_string, StringManipulation_Uppercase
 {
     ; Append text to the modified_string using the provided outVar
-    modified_string := modified_string . " additional text"
+    modified_string := str(modified_string) . " additional text"
     return "Modified string: " . str(modified_string)
 }
 ```
