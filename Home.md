@@ -2113,7 +2113,7 @@ result := str(value)
 ```ahk
 number := 42
 strNumber := str(number)
-MsgBox, % "The string representation of %number% is " . strNumber
+MsgBox, % "The string representation of " . str(number) . " is " . strNumber
 ```
 
 #### Explanation:
@@ -2169,7 +2169,7 @@ result := int(value)
 ```ahk
 numberAsString := "42"
 intValue := int(numberAsString)
-MsgBox, "The integer value of %numberAsString% is " . str(intValue)
+MsgBox, % "The integer value of " . str(numberAsString) . " is " . str(intValue)
 ```
 
 #### Explanation:
