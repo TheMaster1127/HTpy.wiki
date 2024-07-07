@@ -397,7 +397,7 @@ Random, OutputVar, Min, Max
 Random, randomNumber, 1, 100
 
 ; Display the generated random number
-MsgBox, Random number: %randomNumber%
+MsgBox, % "Random number: " . str(randomNumber)
 ```
 
 or
@@ -408,7 +408,7 @@ var2 := 100
 
 Random, OutputVar, %var1%, %var2%
 ; Display the generated random number
-MsgBox, Random number: %OutputVar%
+MsgBox, % "Random number: " . str(OutputVar)
 ```
 
 #### Usage:
